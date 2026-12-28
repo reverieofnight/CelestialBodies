@@ -1,0 +1,78 @@
+{
+  "file": "index.html",
+  "title": "天体 · Celestial Bodies (WebGL)",
+  "type": "Web",
+  "description": "WebGL2 太阳系动态壁纸：程序化生成的恒星、行星、云层、行星环、小行星带、彗星、星云与镜头光晕，支持超新星重生、多视角自动切换与 Wallpaper Engine 系统音频可视化。",
+  "tags": ["Space", "Solar System", "3D", "Music", "Sci-Fi"],
+  "preview": "preview.jpg",
+  "contentrating": "Everyone",
+  "version": "1.0",
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "starcolor": {
+        "order": 10,
+        "text": "恒星颜色",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          { "label": "金黄", "value": "0" },
+          { "label": "蓝白", "value": "1" },
+          { "label": "洋红", "value": "2" },
+          { "label": "亮黄", "value": "3" },
+          { "label": "橙红", "value": "4" },
+          { "label": "蔚蓝", "value": "5" },
+          { "label": "翠绿", "value": "6" },
+          { "label": "青碧", "value": "7" }
+        ]
+      },
+      "starsize": { "order": 11, "text": "恒星大小 (%)", "type": "slider", "value": 100, "min": 70, "max": 170, "editable": true },
+      "orbitalspeed": { "order": 12, "text": "公转速度 (%)", "type": "slider", "value": 100, "min": 0, "max": 300, "editable": true },
+      "spinspeed": { "order": 13, "text": "自转速度 (%)", "type": "slider", "value": 100, "min": 0, "max": 300, "editable": true },
+      "systemscale": { "order": 14, "text": "星系尺度 (%)", "type": "slider", "value": 100, "min": 75, "max": 140, "editable": true },
+      "random": { "order": 15, "text": "随机太阳系", "type": "bool", "value": false },
+
+      "starsurface": { "order": 20, "text": "恒星表面纹理", "type": "bool", "value": true },
+      "flares": { "order": 21, "text": "太阳耀斑", "type": "bool", "value": true },
+      "clouds": { "order": 22, "text": "行星云层", "type": "bool", "value": true },
+      "asteroids": { "order": 23, "text": "小行星带", "type": "bool", "value": true },
+      "comet": { "order": 24, "text": "彗星", "type": "bool", "value": true },
+      "orbitrings": { "order": 25, "text": "轨道环", "type": "bool", "value": true },
+      "ringshadow": { "order": 26, "text": "环影（行星投在环上的影子）", "type": "bool", "value": true },
+
+      "starfield": { "order": 30, "text": "星空", "type": "bool", "value": true },
+      "nebula": { "order": 31, "text": "星云", "type": "bool", "value": true },
+      "lensflare": { "order": 32, "text": "镜头光晕", "type": "bool", "value": true },
+      "flareextras": { "order": 33, "text": "光晕星芒与彩虹光环", "type": "bool", "value": true },
+
+      "autoviews": { "order": 40, "text": "自动切换视角", "type": "bool", "value": true },
+      "viewinterval": { "order": 41, "text": "视角停留时间（秒）", "type": "slider", "value": 18, "min": 6, "max": 90, "editable": true },
+      "transition": { "order": 42, "text": "视角过渡时长（0.1 秒）", "type": "slider", "value": 26, "min": 3, "max": 60, "editable": true },
+      "tapsupernova": { "order": 43, "text": "点击太阳触发超新星", "type": "bool", "value": true },
+      "dragrotate": { "order": 44, "text": "拖动旋转视角", "type": "bool", "value": true },
+      "wander": { "order": 45, "text": "镜头缓慢漫游", "type": "bool", "value": true },
+      "showgear": { "order": 46, "text": "显示设置按钮（网页内齿轮按钮）", "type": "bool", "value": false },
+      "showfps": { "order": 47, "text": "显示 FPS（帧率悬浮窗）", "type": "bool", "value": false },
+
+      "vizpulse": { "order": 50, "text": "音乐可视化：恒星随低音脉动/变色", "type": "bool", "value": true },
+      "vizwave": { "order": 51, "text": "音乐可视化：轨道环波形", "type": "bool", "value": true },
+
+      "fpslimit": {
+        "order": 60,
+        "text": "帧率上限（默认跟随 WE 性能设置）",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          { "label": "跟随 Wallpaper Engine", "value": "auto" },
+          { "label": "不限制", "value": "0" },
+          { "label": "15 FPS", "value": "15" },
+          { "label": "24 FPS", "value": "24" },
+          { "label": "30 FPS", "value": "30" },
+          { "label": "60 FPS", "value": "60" },
+          { "label": "120 FPS", "value": "120" },
+          { "label": "144 FPS", "value": "144" }
+        ]
+      }
+    }
+  }
+}

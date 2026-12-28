@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>天体 · Celestial Bodies — WebGL 动态壁纸</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffb347'/%3E%3Cellipse cx='32' cy='32' rx='29' ry='11' fill='none' stroke='%237fc8ff' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="WebGL 太阳系动态壁纸"></canvas>
+
+<!-- 首次提示 -->
+<div id="hint" class="hint">
+  <b>拖动</b> 旋转视角 · <b>滚轮</b> 缩放 · <b>点击左右半屏</b> 依次浏览视角与行星 · <b>点击中心</b> 触发超新星
+</div>
+
+<!-- FPS 悬浮窗 -->
+<div id="fps" class="fps" hidden aria-hidden="true">
+  <div class="fps-top">
+    <span class="fps-val" id="fpsVal">--</span>
+    <span class="fps-unit">FPS</span>
+  </div>
+  <div class="fps-sub">
+    <span id="fpsMs">-- ms</span>
+    <span id="fpsLow">1% Low --</span>
+  </div>
+  <canvas id="fpsGraph" class="fps-graph" width="148" height="38"></canvas>
+  <div class="fps-foot" id="fpsFoot">--</div>
+</div>
+
+<!-- 设置按钮 -->
+<button id="gear" class="gear" title="设置 (H 显示/隐藏界面)" aria-label="打开设置">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3.2"/>
+    <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.65a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.01a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>
+  </svg>
+</button>
+
+<!-- 设置面板 -->
+<aside id="panel" class="panel" aria-hidden="true">
+  <header class="panel-head">
+    <div>
+      <h1>天体 · Celestial Bodies</h1>
+      <p>WebGL 太阳系动态壁纸</p>
+    </div>
+    <button id="close" class="close" aria-label="关闭设置">✕</button>
+  </header>
+
+  <div class="panel-scroll" id="panelScroll">
+  <div class="panel-body" id="panelBody">
+    <section>
+      <h2>星系</h2>
+      <div class="btns">
+        <button id="btnRandom" class="btn primary">随机生成新星系</button>
+        <button id="btnReset" class="btn">恢复默认设置</button>
+      </div>
+      <label class="row"><span>恒星颜色</span>
+        <select data-key="starColor">
+          <option value="0">金黄 (#FFBE6A)</option>
+          <option value="1">蓝白 (#C6C6FE)</option>
+          <option value="2">洋红 (#FD5DEE)</option>
+          <option value="3">亮黄 (#FFF349)</option>
+          <option value="4">橙红 (#FF7777)</option>
+          <option value="5">蔚蓝 (#5D83FC)</option>
+          <option value="6">翠绿 (#5DFC5D)</option>
+          <option value="7">青碧 (#5DFCE7)</option>
+        </select>
+      </label>
+      <label class="row"><span>恒星大小</span><input type="range" data-key="starSize" min="0.7" max="1.7" step="0.02"><output></output></label>
+      <label class="row"><span>轨道速度</span><input type="range" data-key="orbitalSpeed" min="0" max="3" step="0.02"><output></output></label>
+      <label class="row"><span>自转速度</span><input type="range" data-key="spinSpeed" min="0" max="3" step="0.02"><output></output></label>
+      <label class="row"><span>星系尺度</span><input type="range" data-key="systemScale" min="0.75" max="1.4" step="0.01"><output></output></label>
+      <label class="switch"><span>随机太阳系</span><input type="checkbox" data-key="randomSystem"><i></i></label>
+    </section>
+
+    <section>
+      <h2>天体与细节</h2>
+      <label class="switch"><span>恒星表面纹理</span><input type="checkbox" data-key="starDetail"><i></i></label>
+      <label class="switch"><span>太阳耀斑</span><input type="checkbox" data-key="flares"><i></i></label>
+      <label class="switch"><span>行星云层</span><input type="checkbox" data-key="clouds"><i></i></label>
+      <label class="switch"><span>小行星带</span><input type="checkbox" data-key="asteroids"><i></i></label>
+      <label class="switch"><span>彗星</span><input type="checkbox" data-key="comet"><i></i></label>
+      <label class="switch"><span>轨道环</span><input type="checkbox" data-key="orbitRings"><i></i></label>
+      <label class="switch"><span>环影（行星投在环上的影子）</span><input type="checkbox" data-key="ringShadow"><i></i></label>
+    </section>
+
+    <section>
+      <h2>深空与镜头</h2>
+      <label class="switch"><span>星空</span><input type="checkbox" data-key="stars"><i></i></label>
+      <label class="switch"><span>星云</span><input type="checkbox" data-key="nebula"><i></i></label>
+      <label class="switch"><span>镜头光晕</span><input type="checkbox" data-key="lensFlare"><i></i></label>
+      <label class="switch"><span>光晕星芒与彩虹光环</span><input type="checkbox" data-key="flareExtras"><i></i></label>
+      <label class="switch"><span>自动切换视角</span><input type="checkbox" data-key="autoViews"><i></i></label>
+      <label class="switch"><span>点击太阳触发超新星</span><input type="checkbox" data-key="tapSupernova"><i></i></label>
+      <label class="switch"><span>拖动旋转视角</span><input type="checkbox" data-key="dragRotate"><i></i></label>
+      <label class="switch"><span>漫游（镜头缓慢漂移）</span><input type="checkbox" data-key="wander"><i></i></label>
+      <label class="row"><span>视角停留（秒）</span><input type="range" data-key="viewInterval" min="6" max="90" step="1"><output></output></label>
+      <label class="row"><span>过渡时长（秒）</span><input type="range" data-key="transitionTime" min="0.3" max="6" step="0.1"><output></output></label>
+    </section>
+
+    <section>
+      <h2>音乐可视化</h2>
+      <label class="row"><span>音源</span>
+        <select id="musicSource">
+          <option value="off">关闭</option>
+          <option value="demo">内置节拍演示</option>
+          <option value="mic">麦克风</option>
+          <option value="file">本地音频文件</option>
+        </select>
+      </label>
+      <input id="audioFile" type="file" accept="audio/*" hidden>
+      <label class="switch"><span>恒星随低音脉动 / 变色</span><input type="checkbox" data-key="vizPulse"><i></i></label>
+      <label class="switch"><span>轨道环波形</span><input type="checkbox" data-key="vizWave"><i></i></label>
+      <p class="note" id="weNote" hidden>检测到 Wallpaper Engine 宿主：已自动接入系统音频（低音→恒星脉动，高音→耀斑/拉丝增强，频谱→轨道波形）。下方的音源选项仅用于普通浏览器预览。</p>
+      <p class="note" id="musicNote">内置节拍演示可直接体验律动效果；麦克风需在 localhost 或 https 下使用。</p>
+    </section>
+
+    <section>
+      <h2>性能</h2>
+      <label class="row"><span>帧率上限</span>
+        <select data-key="fpsLimit">
+          <option value="auto">跟随 Wallpaper Engine</option>
+          <option value="0">不限制</option>
+          <option value="15">15 FPS</option>
+          <option value="24">24 FPS</option>
+          <option value="30">30 FPS</option>
+          <option value="60">60 FPS</option>
+          <option value="120">120 FPS</option>
+          <option value="144">144 FPS</option>
+        </select>
+      </label>
+      <p class="note">默认自动接收 Wallpaper Engine「设置 → 性能 → FPS」的帧率限制；未收到设置时安全上限为 30 FPS。也可在此手动指定上限（浏览器预览时选择「不限制」可跑满刷新率）。</p>
+    </section>
+
+    <section>
+      <h2>界面</h2>
+      <label class="switch"><span>显示 FPS 悬浮窗</span><input type="checkbox" data-key="showFps"><i></i></label>
+      <label class="switch"><span>显示设置按钮</span><input type="checkbox" data-key="showGear"><i></i></label>
+      <p class="note">左上角悬浮窗显示实时帧率、帧耗时、1% Low 与帧率曲线；按 <kbd>P</kbd> 可随时开关，<kbd>H</kbd> 隐藏全部界面时一并隐藏。关闭后右下角齿轮按钮会隐藏；需要再次打开设置时按 <kbd>H</kbd> 键可临时唤出。在 Wallpaper Engine 中默认隐藏，也可在 WE 设置面板中将「显示设置按钮」打开。</p>
+    </section>
+
+    <section>
+      <h2>快捷操作</h2>
+      <p class="note"><kbd>空格</kbd> 切换视角 · <kbd>S</kbd> 超新星 · <kbd>H</kbd> 隐藏 / 显示界面 · <kbd>P</kbd> 显示 / 隐藏 FPS · <kbd>F</kbd> 全屏<br><kbd>1</kbd>–<kbd>8</kbd> 直接跳转视角</p>
+      <p class="note" id="stats"></p>
+    </section>
+  </div>
+  <!-- 自绘滚动条：Wallpaper Engine 不传递鼠标滚轮且原生滚动条无法拖动，改由脚本处理拖动 -->
+  <div class="panel-bar" id="panelBar" title="按住拖动滚动设置列表"><div class="panel-thumb" id="panelThumb"></div></div>
+  </div>
+</aside>
+
+<!-- 加载遮罩 -->
+<div id="loading" class="loading">
+  <div class="ring"></div>
+  <p>正在点燃恒星，生成星系…</p>
+</div>
+
+<!-- 错误提示 -->
+<div id="fatal" class="fatal" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/textures-data.js"></script>
+<script src="js/math.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/system.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
