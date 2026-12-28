@@ -88,6 +88,8 @@ python -m http.server 8080
 ├── assets/                  # 贴图素材（行星、太阳、星云、镜头光晕等）
 ├── project.json             # Wallpaper Engine 工程与属性定义
 ├── preview.jpg              # 预览图
+├── LICENSE                  # MIT 许可证
+├── THIRD_PARTY_NOTICES.md   # 第三方素材与版权声明
 ├── tools/
 │   ├── gen-texdata.mjs      # 重新生成 js/textures-data.js
 │   └── verify.mjs           # 无头浏览器回归测试
@@ -120,7 +122,7 @@ node tools/verify.mjs --shots --out .verify-shots
 
 ## 许可证与版权声明
 
-- 本仓库中**自行编写的源代码与文档**以 [MIT License](LICENSE) 开源。
+- 本仓库中**自行编写的源代码与文档**以 [MIT License](LICENSE) 开源；第三方素材与原始算法的权利归属详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - 本项目是个人学习 / 研究性质的非官方重制，与原版 Android 应用 *Celestial Bodies*（包名 `com.gentlemandroid.android.CelestialBodies`）的开发者无关，也未获其授权或认可。
 - `assets/` 中的贴图素材提取自原版 APK（v3.7.7），`js/system.js` 中的参数与生成算法、`docs/ORIGINAL_NOTES.md` 中的对照笔记均参考了原版实现。**上述素材与原始算法/美术资源的著作权归原作者所有，不随本仓库的 MIT 许可证授权**，请勿用于商业用途。
 - 如原作者认为本仓库侵犯了您的权益，请通过 Issue 联系，我会及时处理（删除相关内容或下架仓库）。
