@@ -6,6 +6,8 @@
 
 纯前端、零依赖的 **WebGL2 太阳系动态壁纸**。无需构建、无需安装，双击 `index.html` 即可在浏览器中运行，也可直接作为 [Wallpaper Engine](https://www.wallpaperengine.io/) 的网页壁纸使用。
 
+**在线体验**：<https://reverieofnight.github.io/CelestialBodies/>（由 GitHub Pages 自动部署）
+
 ![预览](preview.jpg)
 
 > 非官方重制项目：基于原版 Android 动态壁纸 *Celestial Bodies* 的渲染管线与参数在 Web 端重新实现，仅供学习与研究。版权说明见文末「许可证与版权声明」。
