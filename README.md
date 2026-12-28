@@ -10,7 +10,7 @@
 
 ![预览](preview.jpg)
 
-> 非官方重制项目：基于原版 Android 动态壁纸 *Celestial Bodies* 的渲染管线与参数在 Web 端重新实现，仅供学习与研究。版权说明见文末「许可证与版权声明」。
+> **移植说明**：本项目是 Android 动态壁纸 *Celestial Bodies*（v3.7.7，包名 `com.gentlemandroid.android.CelestialBodies`）的**非官方 WebGL2 移植 / 重制版**——基于原版的渲染管线、算法参数与贴图素材在 Web 端重新实现，与原开发者无关，也未获其授权或认可，仅供学习与研究。版权说明见文末「许可证与版权声明」。
 
 ## 特性
 
@@ -125,10 +125,10 @@ node tools/verify.mjs --shots --out .verify-shots
 ## 许可证与版权声明
 
 - 本仓库中**自行编写的源代码与文档**以 [MIT License](LICENSE) 开源；第三方素材与原始算法的权利归属详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-- 本项目是个人学习 / 研究性质的非官方重制，与原版 Android 应用 *Celestial Bodies*（包名 `com.gentlemandroid.android.CelestialBodies`）的开发者无关，也未获其授权或认可。
+- 本项目是个人学习 / 研究性质的非官方 WebGL2 移植 / 重制，移植来源为 Android 动态壁纸 *Celestial Bodies*（v3.7.7，包名 `com.gentlemandroid.android.CelestialBodies`），与原开发者无关，也未获其授权或认可。
 - `assets/` 中的贴图素材提取自原版 APK（v3.7.7），`js/system.js` 中的参数与生成算法、`docs/ORIGINAL_NOTES.md` 中的对照笔记均参考了原版实现。**上述素材与原始算法/美术资源的著作权归原作者所有，不随本仓库的 MIT 许可证授权**，请勿用于商业用途。
 - 如原作者认为本仓库侵犯了您的权益，请通过 Issue 联系，我会及时处理（删除相关内容或下架仓库）。
 
 ## English
 
-A dependency-free **WebGL2 solar-system live wallpaper** written in vanilla JavaScript. Just open `index.html` in a browser, or drop the folder into [Wallpaper Engine](https://www.wallpaperengine.io/) as a web wallpaper (`project.json` exposes 28 customizable properties, including system-audio visualization). Features procedural sun and flares, textured planets with clouds / atmospheres / rings / ring shadows, an asteroid belt, a comet, nebulae, a 32-sprite lens flare, supernova rebirth, automatic camera tours, click-to-browse planet views, and an FPS overlay. Code is MIT-licensed; textures and the original algorithm parameters are derived from the original Android app *Celestial Bodies* and remain the property of their respective author — for study and personal use only.
+An unofficial, dependency-free **WebGL2 web port** of the Android live wallpaper *Celestial Bodies* (v3.7.7, package `com.gentlemandroid.android.CelestialBodies`), written in vanilla JavaScript. Just open `index.html` in a browser, or drop the folder into [Wallpaper Engine](https://www.wallpaperengine.io/) as a web wallpaper (`project.json` exposes 28 customizable properties, including system-audio visualization). Features procedural sun and flares, textured planets with clouds / atmospheres / rings / ring shadows, an asteroid belt, a comet, nebulae, a 32-sprite lens flare, supernova rebirth, automatic camera tours, click-to-browse planet views, and an FPS overlay. Code is MIT-licensed; textures and the original algorithm parameters are derived from the original Android app *Celestial Bodies* and remain the property of their respective author — for study and personal use only.

@@ -2,7 +2,7 @@
   "file": "index.html",
   "title": "天体 · Celestial Bodies (WebGL)",
   "type": "Web",
-  "description": "WebGL2 太阳系动态壁纸：程序化生成的恒星、行星、云层、行星环、小行星带、彗星、星云与镜头光晕，支持超新星重生、多视角自动切换与 Wallpaper Engine 系统音频可视化。",
+  "description": "WebGL2 太阳系动态壁纸，移植自 Android 动态壁纸 Celestial Bodies v3.7.7（包名 com.gentlemandroid.android.CelestialBodies）的非官方重制版：程序化生成的恒星、行星、云层、行星环、小行星带、彗星、星云与镜头光晕，支持超新星重生、多视角自动切换与 Wallpaper Engine 系统音频可视化；仅供学习研究，素材版权归原作者。",
   "tags": ["Space", "Solar System", "3D", "Music", "Sci-Fi"],
   "preview": "preview.jpg",
   "contentrating": "Everyone",
